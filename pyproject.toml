@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-PHAL-plugin-media-output"
+version = "0.1.0a1"
+description = "OpenVoiceOS PHAL plugin: the house's speakers, room by room - \"play it in the living room\" on a Chromecast, a DLNA renderer, a Snapcast group or a Home Assistant media player, behind one bus contract"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "phal", "media", "speakers", "chromecast", "dlna", "snapcast", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Players",
+]
+dependencies = [
+    "ovos-plugin-manager>=0.0.26",
+    "ovos-utils>=0.0.38",
+    "ovos-bus-client>=0.0.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output"
+Issues = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output/issues"
+Contract = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output/blob/main/SPEC.md"
+Emkay = "https://github.com/emkay-voice/emkay"
+
+[project.entry-points."opm.phal"]
+ovos-PHAL-plugin-media-output = "ovos_phal_plugin_media_output:MediaOutputPlugin"
+
+[tool.setuptools]
+packages = ["ovos_phal_plugin_media_output"]
+
+[tool.setuptools.package-data]
+# controlpanel.json: the page "Speakers" in ovos-control-panel, read by the panel as data
+ovos_phal_plugin_media_output = ["controlpanel.json", "controlpanel.svg", "locale/*/controlpanel.json"]

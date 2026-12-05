@@ -1,0 +1,90 @@
+# The house's speakers: `ovos.media.output.*`
+
+Draft 0.1. How an OVOS plays something on a speaker in a room – a
+Chromecast, a DLNA renderer, a Snapcast group, a Home Assistant media player
+– without playing it itself. The speaker fetches the address; OVOS only
+tells it what and where.
+
+ovos-PHAL-plugin-media-output is the first implementation: a manager with
+output plugins. Anything that speaks the contract can take its place.
+
+## 1. Outputs and rooms
+
+An output is one speaker (or a group that plays as one):
+
+```json
+{"id": "cast:6f1c…", "name": "Stuehøjttaler", "kind": "cast",
+ "room": "Stue", "state": "playing", "volume": 0.4, "title": "Midt om natten"}
+```
+
+- `id` – `<kind>:<the plugin's own id>`, stable across restarts.
+- `kind` – the output plugin's name: `cast`, `dlna`, `snapcast`, `ha` …
+- `room` – where it stands: set by the user, else what the plugin knows (a
+  Home Assistant area, a Snapcast group's name), else `""`. An output with
+  no room is only played on by its id or name.
+- `state` – `idle`, `playing`, `paused` or `unavailable`.
+- `volume` – 0–1, or null when not known.
+- `title` – what this OVOS played there, when it did.
+
+A room is said as people say it: "stuen" is the room "Stue", "køkkenet" is
+"Køkken" (a name that begins the word said, with at most four letters more).
+
+## 2. Requests
+
+Every request has an answer on `<type>.response` with `"ok": true`, or
+`"ok": false, "error": {"code", "message"}`.
+
+| Request | Data | Answer |
+| --- | --- | --- |
+| `ovos.media.output.get` | – | `outputs`, `rooms` (names), `playing` (ids) |
+| `ovos.media.output.play` | `room` or `output`, `uri`, and `title`, `artist`, `album`, `image`, `mime`, `duration` when known | `output` |
+| `ovos.media.output.pause` / `.resume` / `.stop` | `room` or `output`, or neither | `outputs` (ids) |
+| `ovos.media.output.volume` | `room` or `output` or neither; `volume` (0–1) or `change` (±) | `volume`, `outputs` ({id: volume}) |
+| `ovos.media.output.state` | `room` or `output` or neither | `output`, `state`, `volume`, `title`, `artist`, `album`, `image` |
+
+- `output` is an output's id or its name.
+- `play` in a room plays on one output there: the one already playing, else
+  the first by kind (`prefer`, by default snapcast, cast, dlna, ha). One thing
+  at a time in a room: what this OVOS played on another output there stops.
+- `uri` is an http(s) address the speaker can fetch. An implementation may
+  rewrite it to one the speakers on the LAN can reach (`rewrite`).
+- Control with a room means what plays there; with neither room nor output,
+  what this OVOS plays anywhere.
+
+Error codes: `no_room` (no output in a room by that name), `not_found` (no
+such output), `not_playing`, `no_uri`, `invalid`, `unavailable`, `failed`.
+
+## 3. Events
+
+`ovos.media.output.changed` `{"outputs": [...]}` – an output came or went,
+got a room, started or stopped playing.
+
+## 4. Output plugins
+
+Entry point group `opm.media.output`; a class like
+`ovos_phal_plugin_media_output.OutputPlugin`:
+
+```python
+class MyOutputs(OutputPlugin):
+    name = "mykind"
+    display_name = "My speakers"
+    needs = ""            # a PHAL plugin it can't work without
+
+    def outputs(self): ...            # [{"id", "name", "room"?, "state"?, "volume"?}]
+    def play(self, output_id, uri, meta): ...
+    def control(self, output_id, action): ...   # pause, resume, stop
+    def set_volume(self, output_id, volume): ...
+    def state(self, output_id): ...
+    def status(self): ...             # for the control panel; {"ok": bool, ...}
+```
+
+`outputs()` answers from what is known and never waits on the network; a
+plugin finds its speakers in its own time and calls `self.on_changed()`.
+Raise `OutputError(code, message)` with the codes above.
+
+## 5. Lending
+
+A house lends its speakers with
+[peers](https://github.com/emkay-voice/ovos-PHAL-plugin-peers): the preset
+`ovos.media.output` – `get` and `state` to read, the rest to control. The
+control panel's messages (`ovos.media.output.panel.*`) are never lent.

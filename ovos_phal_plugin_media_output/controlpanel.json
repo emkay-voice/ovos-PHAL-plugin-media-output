@@ -1,0 +1,104 @@
+{
+ "controlpanel": 1,
+ "id": "speakers",
+ "title": "speakers.title",
+ "heading": "speakers.heading",
+ "group": "everyday",
+ "order": 27,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.media.output.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "speakers.intro"
+  },
+  {
+   "type": "status",
+   "query": "ovos.media.output.panel.status",
+   "refresh": 30,
+   "rows": [
+    {"label": "speakers.status.outputs", "value": "{outputs}"},
+    {"label": "speakers.status.rooms", "value": "{rooms}"},
+    {"label": "speakers.status.without_room", "value": "{without_room}", "when": "without_room"},
+    {"label": "speakers.status.playing", "value": "{playing}", "when": "playing"},
+    {"text": "speakers.status.empty", "when": "empty"}
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "speakers.outputs.heading",
+   "query": "ovos.media.output.panel.outputs",
+   "refresh": 30,
+   "key": "id",
+   "title": "{name}",
+   "text": "{where} · {kind@speakers.kind}",
+   "meta": "speakers.output.meta",
+   "empty": "speakers.outputs.empty",
+   "rename": {"field": "room", "send": "ovos.media.output.panel.room.set",
+              "label": "speakers.room.set", "max_length": 60},
+   "actions": [
+    {"label": "speakers.output.stop", "send": "ovos.media.output.panel.stop", "when": "is_playing"}
+   ]
+  },
+  {
+   "type": "status",
+   "heading": "speakers.cast.heading",
+   "query": "ovos.media.output.panel.status",
+   "show": "cast",
+   "rows": [
+    {"label": "speakers.cast.found", "value": "{cast_count}"},
+    {"text": "speakers.cast.how"},
+    {"text": "speakers.plugin.off", "when": "!cast_on"}
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "speakers.snapcast.heading",
+   "query": "ovos.media.output.panel.plugin.snapcast",
+   "show": "installed",
+   "fields": [
+    {"name": "host", "label": "speakers.snapcast.host", "type": "text", "max_length": 200,
+     "hint": "speakers.snapcast.host.hint"},
+    {"name": "port", "label": "speakers.snapcast.port", "type": "number", "default": 1780},
+    {"name": "stream_port", "label": "speakers.snapcast.stream_port", "type": "number", "default": 4953,
+     "hint": "speakers.snapcast.stream_port.hint"}
+   ],
+   "save": {"send": "ovos.media.output.panel.plugin.snapcast.save"}
+  },
+  {
+   "type": "status",
+   "query": "ovos.media.output.panel.status",
+   "show": "snapcast",
+   "rows": [
+    {"label": "speakers.snapcast.groups", "value": "{snapcast_count}"},
+    {"text": "speakers.snapcast.no_server", "when": "!snapcast_ok"}
+   ]
+  },
+  {
+   "type": "status",
+   "heading": "speakers.ha.heading",
+   "query": "ovos.media.output.panel.status",
+   "show": "ha",
+   "rows": [
+    {"label": "speakers.ha.found", "value": "{ha_count}"},
+    {"text": "speakers.ha.how"},
+    {"text": "speakers.ha.no_link", "when": "!ha_ok"},
+    {"text": "speakers.plugin.off", "when": "!ha_on"}
+   ]
+  },
+  {
+   "type": "list",
+   "heading": "speakers.plugins.heading",
+   "query": "ovos.media.output.panel.plugins",
+   "key": "name",
+   "title": "{display_name}",
+   "text": "{status@speakers.pluginstatus}",
+   "empty": "speakers.plugins.empty",
+   "advanced": true,
+   "actions": [
+    {"label": "speakers.plugin.enable", "send": "ovos.media.output.panel.plugin.enable", "when": "can_enable"},
+    {"label": "speakers.plugin.disable", "send": "ovos.media.output.panel.plugin.disable", "when": "can_disable"}
+   ]
+  }
+ ]
+}
