@@ -47,6 +47,7 @@
    "show": "cast",
    "rows": [
     {"label": "speakers.cast.found", "value": "{cast_count}"},
+    {"label": "speakers.dlna.found", "value": "{dlna_count}", "when": "dlna"},
     {"text": "speakers.cast.how"},
     {"text": "speakers.plugin.off", "when": "!cast_on"}
    ]
