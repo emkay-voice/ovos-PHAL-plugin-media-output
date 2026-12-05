@@ -32,6 +32,7 @@ Homepage = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output"
 Issues = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output/issues"
 Contract = "https://github.com/emkay-voice/ovos-PHAL-plugin-media-output/blob/main/SPEC.md"
 Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-PHAL-plugin-media-output/main/icon.png"
 
 [project.entry-points."opm.phal"]
 ovos-PHAL-plugin-media-output = "ovos_phal_plugin_media_output:MediaOutputPlugin"

@@ -1,9 +1,11 @@
-# ovos-PHAL-plugin-media-output
+# <img src='icon.png' card_color='#C2185B' width='50' height='50' style='vertical-align:bottom'/> ovos-PHAL-plugin-media-output
 
 The house's speakers, room by room, for OpenVoiceOS. "Play Kim Larsen in the
 living room": something found the music – a skill, a media provider, the
 house lending its music to its devices – and this plays it on the speaker in
 that room. The speaker fetches the music itself; OVOS plays nothing.
+
+Made for [Emkay](https://emkay.ai) Home, works on any OpenVoiceOS.
 
 ```
 pip install ovos-PHAL-plugin-media-output
@@ -60,7 +62,6 @@ room" with the house's speakers.
 address with the house's own certificate: a Chromecast won't take it) into
 one they can. What the control panel sets is kept in the plugin's own folder.
 
-## Part of Emkay
+## License
 
-Built for [Emkay](https://github.com/emkay-voice/emkay) and Emkay Home, as
-plain OVOS: any OVOS can use it.
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
