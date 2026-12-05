@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-PHAL-plugin-media-output"
-version = "0.1.0a1"
+version = "0.1.0"
 description = "OpenVoiceOS PHAL plugin: the house's speakers, room by room - \"play it in the living room\" on a Chromecast, a DLNA renderer, a Snapcast group or a Home Assistant media player, behind one bus contract"
 readme = "README.md"
 license = {text = "Apache-2.0"}
