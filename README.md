@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#C2185B' width='50' height='50' style='vertical-align:bottom'/> ovos-PHAL-plugin-media-output
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-PHAL-plugin-media-output/main/icon.png' card_color='#C2185B' width='50' height='50' style='vertical-align:bottom'/> ovos-PHAL-plugin-media-output
 
 The house's speakers, room by room, for OpenVoiceOS. "Play Kim Larsen in the
 living room": something found the music – a skill, a media provider, the
@@ -11,7 +11,7 @@ Made for [Emkay](https://emkay.ai) Home, works on any OpenVoiceOS.
 pip install ovos-PHAL-plugin-media-output
 ```
 
-**Alpha.** The contract is [SPEC.md](SPEC.md) (draft 0.1).
+**Alpha.** The contract is [SPEC.md](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output/blob/main/SPEC.md) (draft 0.1).
 
 ## Kinds of speakers
 
