@@ -62,6 +62,10 @@ room" with the house's speakers.
 address with the house's own certificate: a Chromecast won't take it) into
 one they can. What the control panel sets is kept in the plugin's own folder.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Smart home](https://github.com/orgs/emkay-voice/discussions/categories/smart-home) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-PHAL-plugin-media-output/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
