@@ -1,0 +1,45 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.media.output.changed:
+    when: the speakers in the house, or their state, changed
+    data: '{outputs}'
+listens:
+  ovos.media.output.get:
+    does: answers with the speakers in the house, by room
+    reply: outputs, rooms (names), playing (ids)
+  ovos.media.output.panel.outputs:
+    does: 'control panel: the speakers, with their rooms'
+  ovos.media.output.panel.plugin.disable:
+    does: 'control panel: turns an output plugin off'
+  ovos.media.output.panel.plugin.enable:
+    does: 'control panel: turns an output plugin on'
+  ovos.media.output.panel.plugins:
+    does: 'control panel: the output plugins (Cast, Snapcast, Home Assistant …)'
+  ovos.media.output.panel.room.set:
+    does: 'control panel: puts a speaker in a room'
+  ovos.media.output.panel.status:
+    does: 'control panel: the speakers and what each plays'
+  ovos.media.output.panel.stop:
+    does: 'control panel: stops a speaker'
+  ovos.media.output.pause:
+    does: pauses a speaker
+    data: room or output, or neither
+    reply: outputs (ids)
+  ovos.media.output.play:
+    does: plays an address on a speaker or in a room
+    data: room or output, uri, and title, artist, album, image, mime, duration when known
+    reply: output
+  ovos.media.output.resume:
+    does: resumes a speaker
+  ovos.media.output.state:
+    does: answers with what a speaker plays and how
+    data: room or output or neither
+    reply: output, state, volume, title, artist, album, image
+  ovos.media.output.stop:
+    does: stops a speaker
+  ovos.media.output.volume:
+    does: sets a speaker's volume
+    data: room or output or neither; volume (0–1) or change (±)
+    reply: 'volume, outputs ({id: volume})'
