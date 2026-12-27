@@ -29,10 +29,18 @@ listens:
     reply: outputs (ids)
   ovos.media.output.play:
     does: plays an address on a speaker or in a room
-    data: room or output, uri, and title, artist, album, image, mime, duration when known
+    data: room or output, uri, and title, artist, album, image, mime, duration when known; video true for a picture, start (seconds in)
     reply: output
+  ovos.media.output.power:
+    does: turns a television on or off
+    data: room or output or neither; on (true or false)
+    reply: output, on
   ovos.media.output.resume:
     does: resumes a speaker
+  ovos.media.output.source:
+    does: chooses a television's input or app by its name
+    data: room or output or neither; source
+    reply: output, source
   ovos.media.output.state:
     does: answers with what a speaker plays and how
     data: room or output or neither

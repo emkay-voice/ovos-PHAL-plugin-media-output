@@ -11,6 +11,8 @@ if TYPE_CHECKING:
 
 #: what a plugin's settings may hold, as the page's forms send them
 MAX_TEXT = 200
+#: what is written, but not read, from the page
+SECRET = ("password", "token")
 
 
 class Panel:
@@ -88,7 +90,7 @@ class Panel:
         """A plugin's settings for its form; `installed` and `on` say whether
         the form is shown."""
         conf = {k: v for k, v in self.p.plugin_config(name).items()
-                if k != "enabled" and isinstance(v, (str, int, float, bool))}
+                if k != "enabled" and isinstance(v, (str, int, float, bool)) and k not in SECRET}     # never sent back
         return {**conf, "installed": name in self.p._installed(), "on": name in self.p.plugins}
 
     def plugin_save(self, name: str, d: dict) -> dict[str, Any]:
@@ -100,6 +102,8 @@ class Panel:
                 continue
             if isinstance(v, str):
                 v = v.strip()[:MAX_TEXT]
+            if k in SECRET and not v:             # the form is empty since it isn't told: leave it as it is
+                continue
             if isinstance(v, (str, int, float, bool)):
                 conf[k] = v
         self.p.save_local()

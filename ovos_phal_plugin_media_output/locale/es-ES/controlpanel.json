@@ -46,5 +46,17 @@
  "speakers.err.invalid": "No entendido.",
  "speakers.err.failed": "El altavoz dijo que no.",
  "speakers.err.unavailable": "El altavoz no está ahora mismo.",
- "speakers.err.no_uri": "Nada que reproducir."
+ "speakers.err.no_uri": "Nada que reproducir.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Dirección",
+ "speakers.kodi.hosts.hint": "Se encuentra solo en la mayoría de las redes. Si no, su dirección, por ejemplo 192.168.1.30:8080; varias separadas por comas. En Kodi: Ajustes → Servicios → Control → Permitir control remoto por HTTP.",
+ "speakers.kodi.user": "Usuario",
+ "speakers.kodi.password": "Contraseña",
+ "speakers.kodi.found": "Kodi encontrados",
+ "speakers.kodi.no_answer": "Kodi no responde.",
+ "speakers.err.no_screen": "Allí no hay ninguna pantalla.",
+ "speakers.err.which": "Hay más de una pantalla.",
+ "speakers.err.no_source": "No tiene esa entrada o aplicación.",
+ "speakers.err.cannot": "No puede hacer eso."
 }

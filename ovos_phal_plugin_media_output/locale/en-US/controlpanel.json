@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Not understood.",
  "speakers.err.failed": "The speaker said no.",
  "speakers.err.unavailable": "The speaker is not there right now.",
- "speakers.err.no_uri": "Nothing to play."
+ "speakers.err.no_uri": "Nothing to play.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Address",
+ "speakers.kodi.hosts.hint": "Found by itself on most networks. Else its address, for instance 192.168.1.30:8080; more with commas between. In Kodi: Settings → Services → Control → Allow remote control via HTTP.",
+ "speakers.kodi.user": "User name",
+ "speakers.kodi.password": "Password",
+ "speakers.kodi.found": "Kodi found",
+ "speakers.kodi.no_answer": "No answer from Kodi.",
+ "speakers.err.no_screen": "There is no screen there.",
+ "speakers.err.which": "There is more than one screen.",
+ "speakers.err.no_source": "It has no such input or app.",
+ "speakers.err.cannot": "It can't do that."
 }

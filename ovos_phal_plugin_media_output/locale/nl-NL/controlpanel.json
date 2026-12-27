@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Niet begrepen.",
  "speakers.err.failed": "De luidspreker weigerde.",
  "speakers.err.unavailable": "De luidspreker is er nu niet.",
- "speakers.err.no_uri": "Niets om te spelen."
+ "speakers.err.no_uri": "Niets om te spelen.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Adres",
+ "speakers.kodi.hosts.hint": "Wordt op de meeste netwerken vanzelf gevonden. Anders het adres, bijvoorbeeld 192.168.1.30:8080; meer met komma's ertussen. In Kodi: Instellingen → Diensten → Bediening → Bediening op afstand via HTTP toestaan.",
+ "speakers.kodi.user": "Gebruikersnaam",
+ "speakers.kodi.password": "Wachtwoord",
+ "speakers.kodi.found": "Kodi gevonden",
+ "speakers.kodi.no_answer": "Geen antwoord van Kodi.",
+ "speakers.err.no_screen": "Daar is geen scherm.",
+ "speakers.err.which": "Er is meer dan één scherm.",
+ "speakers.err.no_source": "Die ingang of app heeft het niet.",
+ "speakers.err.cannot": "Dat kan het niet."
 }

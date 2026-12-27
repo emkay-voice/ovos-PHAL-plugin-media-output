@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Nicht verstanden.",
  "speakers.err.failed": "Der Lautsprecher hat abgelehnt.",
  "speakers.err.unavailable": "Der Lautsprecher ist gerade nicht da.",
- "speakers.err.no_uri": "Nichts zu spielen."
+ "speakers.err.no_uri": "Nichts zu spielen.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Adresse",
+ "speakers.kodi.hosts.hint": "Wird in den meisten Netzwerken von selbst gefunden. Sonst die Adresse, z. B. 192.168.1.30:8080; mehrere mit Komma. In Kodi: Einstellungen → Dienste → Steuerung → Fernsteuerung über HTTP erlauben.",
+ "speakers.kodi.user": "Benutzername",
+ "speakers.kodi.password": "Passwort",
+ "speakers.kodi.found": "Kodi gefunden",
+ "speakers.kodi.no_answer": "Keine Antwort von Kodi.",
+ "speakers.err.no_screen": "Dort ist kein Bildschirm.",
+ "speakers.err.which": "Es gibt mehr als einen Bildschirm.",
+ "speakers.err.no_source": "Diesen Eingang oder diese App gibt es dort nicht.",
+ "speakers.err.cannot": "Das kann er nicht."
 }

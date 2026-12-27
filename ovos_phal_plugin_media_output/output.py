@@ -20,13 +20,15 @@ ENTRY_POINT_GROUP = "opm.media.output"
 STATES = ("idle", "playing", "paused", "unavailable")
 #: what control() is asked
 ACTIONS = ("pause", "resume", "stop")
+#: what an output may be able to besides playing: be turned on and off, and choose an input or app
+CAN = ("power", "source")
 
 
 class OutputError(Exception):
     """An answer to give as {"ok": false, "error": {"code", "message"}}.
 
     Codes: not_found (no such output), unavailable (it is off or gone),
-    failed (it said no), invalid (a bad request)."""
+    failed (it said no), cannot (not something it does), invalid (a bad request)."""
 
     def __init__(self, code: str, message: str = ""):
         super().__init__(message or code)
@@ -58,14 +60,17 @@ class OutputPlugin:
     def outputs(self) -> list[dict[str, Any]]:
         """The outputs there are now: ``{"id", "name"}``, and when known
         ``"room"`` (where the plugin knows it is: HA's area, a Snapcast group's
-        name), ``"state"`` (one of STATES) and ``"volume"`` (0–1).
+        name), ``"state"`` (one of STATES) and ``"volume"`` (0–1). ``"video"``: it can
+        show a picture from an address; ``"tv"``: it is a television; ``"can"``: which
+        of CAN it does.
 
         Called often: answer from what is known, never wait long on the network."""
         return []
 
     def play(self, output_id: str, uri: str, meta: dict[str, Any]) -> None:
         """Play `uri` (an http(s) address the speaker fetches) on the output.
-        `meta`: title, artist, album, image, mime when known. Raise
+        `meta`: title, artist, album, image, mime when known, ``start`` (begin so
+        many seconds in, where it can) and ``video`` (it is a picture). Raise
         OutputError when it can't."""
         raise OutputError("failed", "this plugin cannot play")
 
@@ -76,6 +81,17 @@ class OutputPlugin:
     def set_volume(self, output_id: str, volume: float) -> None:
         """Volume 0–1."""
         raise OutputError("failed", "this plugin cannot set the volume")
+
+    def power(self, output_id: str, on: bool) -> None:
+        """Turn it on or off ("power" in its "can")."""
+        raise OutputError("cannot", "power")
+
+    def sources(self, output_id: str) -> list[str]:
+        """The inputs and apps to choose from ("source" in its "can")."""
+        return []
+
+    def set_source(self, output_id: str, source: str) -> None:
+        raise OutputError("cannot", "source")
 
     def state(self, output_id: str) -> dict[str, Any]:
         """What the output is doing: state, volume, and title/artist when known."""
