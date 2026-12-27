@@ -55,23 +55,48 @@ Home Assistant knows can also be turned on and off, and its input or app chosen.
 (Kodi with a tuner, or your film collection) tells which, and plays them by name.
 [ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv) uses this: "show the space channel in the living room".
 
-## Configuration
+## Without the control panel
+
+The settings are in `~/.config/mycroft/mycroft.conf`, under `PHAL` → `ovos-PHAL-plugin-media-output`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `plugins` | `{}` | The settings of each kind of speaker, by its name: see below |
+| `rooms` | `{}` | The room each speaker is in, by its id |
+| `prefer` | `["snapcast", "cast", "dlna", "ha", "kodi"]` | In a room with more than one: the kind that plays |
+| `prefer_video` | `["kodi", "cast", "ha", "dlna"]` | The same, when it is a picture |
+| `rewrite` | `{}` | An address the speakers can't fetch as it is, and one they can (a Chromecast won't take an https address with the house's own certificate) |
+| `data_dir` | `"~/.local/share/ovos-PHAL-plugin-media-output"` | Where what the control panel sets is kept |
+| `enabled` | `true` | The plugin itself. `false` turns it off |
+
+For example, a Snapcast server, and streams the speakers can fetch:
 
 ```json
-"PHAL": {
-  "ovos-PHAL-plugin-media-output": {
-    "plugins": {"snapcast": {"host": "192.168.1.20"}},
-    "rooms": {"cast:6f1c…": "Stue"},
-    "prefer": ["snapcast", "cast", "dlna", "ha", "kodi"],
-    "prefer_video": ["kodi", "cast", "ha", "dlna"],
-    "rewrite": {"https://house.local/media/": "http://192.168.1.5:8395/"}
+{
+  "PHAL": {
+    "ovos-PHAL-plugin-media-output": {
+      "plugins": {
+        "snapcast": {
+          "host": "192.168.1.20"
+        }
+      },
+      "rewrite": {
+        "https://house.local/media/": "http://192.168.1.5:8395/"
+      }
+    }
   }
 }
 ```
 
-`rewrite` turns an address the speakers can't fetch as it is (an https
-address with the house's own certificate: a Chromecast won't take it) into
-one they can. What the control panel sets is kept in the plugin's own folder.
+If `mycroft.conf` already has a `PHAL` part, put the plugin's part inside it. Restart OpenVoiceOS
+afterwards.
+
+What the control panel sets is kept by the plugin itself, and goes over what is in the file.
+
+Each kind has its own settings, in its README: [Chromecast and DLNA](https://github.com/emkay-voice/ovos-media-output-plugin-cast#without-the-control-panel),
+[Home Assistant](https://github.com/emkay-voice/ovos-media-output-plugin-ha#without-the-control-panel),
+[Kodi](https://github.com/emkay-voice/ovos-media-output-plugin-kodi#without-the-control-panel) and
+[Snapcast](https://github.com/emkay-voice/ovos-media-output-plugin-snapcast#without-the-control-panel).
 
 ## Questions and ideas
 
