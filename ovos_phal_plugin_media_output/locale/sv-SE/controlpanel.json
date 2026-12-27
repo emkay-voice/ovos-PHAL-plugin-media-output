@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Inte förstått.",
  "speakers.err.failed": "Högtalaren sa nej.",
  "speakers.err.unavailable": "Högtalaren är inte där just nu.",
- "speakers.err.no_uri": "Inget att spela."
+ "speakers.err.no_uri": "Inget att spela.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Adress",
+ "speakers.kodi.hosts.hint": "Hittas av sig själv på de flesta nätverk. Annars dess adress, till exempel 192.168.1.30:8080; flera med komma emellan. I Kodi: Inställningar → Tjänster → Kontroll → Tillåt fjärrstyrning via HTTP.",
+ "speakers.kodi.user": "Användarnamn",
+ "speakers.kodi.password": "Lösenord",
+ "speakers.kodi.found": "Kodi hittade",
+ "speakers.kodi.no_answer": "Inget svar från Kodi.",
+ "speakers.err.no_screen": "Det finns ingen skärm där.",
+ "speakers.err.which": "Det finns mer än en skärm.",
+ "speakers.err.no_source": "Den har inte den ingången eller appen.",
+ "speakers.err.cannot": "Det kan den inte."
 }

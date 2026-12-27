@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Não entendido.",
  "speakers.err.failed": "A caixa de som recusou.",
  "speakers.err.unavailable": "A caixa de som não está lá agora.",
- "speakers.err.no_uri": "Nada para tocar."
+ "speakers.err.no_uri": "Nada para tocar.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Endereço",
+ "speakers.kodi.hosts.hint": "É encontrado sozinho na maioria das redes. Senão, o endereço dele, por exemplo 192.168.1.30:8080; vários separados por vírgulas. No Kodi: Configurações → Serviços → Controle → Permitir controle remoto por HTTP.",
+ "speakers.kodi.user": "Nome de usuário",
+ "speakers.kodi.password": "Senha",
+ "speakers.kodi.found": "Kodi encontrados",
+ "speakers.kodi.no_answer": "O Kodi não responde.",
+ "speakers.err.no_screen": "Não há tela aí.",
+ "speakers.err.which": "Há mais de uma tela.",
+ "speakers.err.no_source": "Não tem essa entrada ou aplicativo.",
+ "speakers.err.cannot": "Não consegue fazer isso."
 }

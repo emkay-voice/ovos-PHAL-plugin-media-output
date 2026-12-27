@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Pas compris.",
  "speakers.err.failed": "L'enceinte a refusé.",
  "speakers.err.unavailable": "L'enceinte n'est pas là pour l'instant.",
- "speakers.err.no_uri": "Rien à jouer."
+ "speakers.err.no_uri": "Rien à jouer.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Adresse",
+ "speakers.kodi.hosts.hint": "Trouvé tout seul sur la plupart des réseaux. Sinon son adresse, par exemple 192.168.1.30:8080 ; plusieurs séparées par des virgules. Dans Kodi : Paramètres → Services → Contrôle → Autoriser le contrôle à distance par HTTP.",
+ "speakers.kodi.user": "Nom d'utilisateur",
+ "speakers.kodi.password": "Mot de passe",
+ "speakers.kodi.found": "Kodi trouvés",
+ "speakers.kodi.no_answer": "Kodi ne répond pas.",
+ "speakers.err.no_screen": "Il n'y a pas d'écran là.",
+ "speakers.err.which": "Il y a plus d'un écran.",
+ "speakers.err.no_source": "Il n'a pas cette entrée ou application.",
+ "speakers.err.cannot": "Il ne peut pas faire ça."
 }

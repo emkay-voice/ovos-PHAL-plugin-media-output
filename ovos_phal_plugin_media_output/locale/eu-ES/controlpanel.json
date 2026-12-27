@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Ez da ulertu.",
  "speakers.err.failed": "Bozgorailuak ezetz esan du.",
  "speakers.err.unavailable": "Bozgorailua ez dago orain.",
- "speakers.err.no_uri": "Ez dago ezer jotzeko."
+ "speakers.err.no_uri": "Ez dago ezer jotzeko.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Helbidea",
+ "speakers.kodi.hosts.hint": "Sare gehienetan bere kabuz aurkitzen da. Bestela, haren helbidea, adibidez 192.168.1.30:8080; bat baino gehiago komaz bereizita. Kodin: Ezarpenak → Zerbitzuak → Kontrola → Baimendu urruneko kontrola HTTP bidez.",
+ "speakers.kodi.user": "Erabiltzaile izena",
+ "speakers.kodi.password": "Pasahitza",
+ "speakers.kodi.found": "Aurkitutako Kodi",
+ "speakers.kodi.no_answer": "Kodik ez du erantzuten.",
+ "speakers.err.no_screen": "Hor ez dago pantailarik.",
+ "speakers.err.which": "Pantaila bat baino gehiago dago.",
+ "speakers.err.no_source": "Ez du sarrera edo aplikazio hori.",
+ "speakers.err.cannot": "Ezin du hori egin."
 }

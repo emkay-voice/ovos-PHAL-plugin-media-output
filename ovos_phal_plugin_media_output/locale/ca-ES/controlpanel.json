@@ -46,5 +46,17 @@
  "speakers.err.invalid": "No entès.",
  "speakers.err.failed": "L'altaveu ha dit que no.",
  "speakers.err.unavailable": "L'altaveu no hi és ara mateix.",
- "speakers.err.no_uri": "Res a reproduir."
+ "speakers.err.no_uri": "Res a reproduir.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Adreça",
+ "speakers.kodi.hosts.hint": "Es troba sol a la majoria de xarxes. Si no, la seva adreça, per exemple 192.168.1.30:8080; més d'una separades per comes. A Kodi: Configuració → Serveis → Control → Permet el control remot per HTTP.",
+ "speakers.kodi.user": "Usuari",
+ "speakers.kodi.password": "Contrasenya",
+ "speakers.kodi.found": "Kodi trobats",
+ "speakers.kodi.no_answer": "Kodi no respon.",
+ "speakers.err.no_screen": "Allà no hi ha cap pantalla.",
+ "speakers.err.which": "Hi ha més d'una pantalla.",
+ "speakers.err.no_source": "No té aquesta entrada o aplicació.",
+ "speakers.err.cannot": "No ho pot fer."
 }

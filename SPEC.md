@@ -1,6 +1,6 @@
 # The house's speakers: `ovos.media.output.*`
 
-Draft 0.1. How an OVOS plays something on a speaker in a room – a
+Draft 0.2: screens, power and source. How an OVOS plays something on a speaker in a room – a
 Chromecast, a DLNA renderer, a Snapcast group, a Home Assistant media player
 – without playing it itself. The speaker fetches the address; OVOS only
 tells it what and where.
@@ -25,6 +25,11 @@ An output is one speaker (or a group that plays as one):
 - `state` – `idle`, `playing`, `paused` or `unavailable`.
 - `volume` – 0–1, or null when not known.
 - `title` – what this OVOS played there, when it did.
+- `video` – true when it can show a picture from an address (0.2).
+- `tv` – true when it is a television (0.2). One may be known twice: as a
+  Chromecast that shows a picture and as Home Assistant's television that can be
+  turned on. In the same room they are found by what they can do.
+- `can` – a list of `power` and `source`, what it does besides playing (0.2).
 
 A room is said as people say it: "stuen" is the room "Stue", "køkkenet" is
 "Køkken" (a name that begins the word said, with at most four letters more).
@@ -37,12 +42,20 @@ Every request has an answer on `<type>.response` with `"ok": true`, or
 | Request | Data | Answer |
 | --- | --- | --- |
 | `ovos.media.output.get` | – | `outputs`, `rooms` (names), `playing` (ids) |
-| `ovos.media.output.play` | `room` or `output`, `uri`, and `title`, `artist`, `album`, `image`, `mime`, `duration` when known | `output` |
+| `ovos.media.output.play` | `room` or `output`, `uri`, and `title`, `artist`, `album`, `image`, `mime`, `duration` when known; `video` true for a picture, `start`: begin so many seconds in | `output` |
 | `ovos.media.output.pause` / `.resume` / `.stop` | `room` or `output`, or neither | `outputs` (ids) |
 | `ovos.media.output.volume` | `room` or `output` or neither; `volume` (0–1) or `change` (±) | `volume`, `outputs` ({id: volume}) |
 | `ovos.media.output.state` | `room` or `output` or neither | `output`, `state`, `volume`, `title`, `artist`, `album`, `image` |
 
+| `ovos.media.output.power` | `room` or `output` or neither; `on` | `output`, `on` |
+| `ovos.media.output.source` | `room` or `output` or neither; `source`: an input's or app's name | `output`, `source` |
+
 - `output` is an output's id or its name.
+- With `video` true, only outputs that show a picture count (`prefer_video`, by
+  default kodi, cast, ha, dlna), also for the volume. `start` is a wish: an output that can't,
+  begins at the beginning.
+- `power`, `source` and a picture with neither room nor output mean *the*
+  television: the only one, or the one playing. With more, the answer is `which`.
 - `play` in a room plays on one output there: the one already playing, else
   the first by kind (`prefer`, by default snapcast, cast, dlna, ha). One thing
   at a time in a room: what this OVOS played on another output there stops.
@@ -52,7 +65,7 @@ Every request has an answer on `<type>.response` with `"ok": true`, or
   what this OVOS plays anywhere.
 
 Error codes: `no_room` (no output in a room by that name), `not_found` (no
-such output), `not_playing`, `no_uri`, `invalid`, `unavailable`, `failed`.
+such output), `no_screen` (nothing there shows a picture, or can be turned on), `which` (more than one), `no_source`, `cannot`, `not_playing`, `no_uri`, `invalid`, `unavailable`, `failed`.
 
 ## 3. Events
 
@@ -75,6 +88,9 @@ class MyOutputs(OutputPlugin):
     def control(self, output_id, action): ...   # pause, resume, stop
     def set_volume(self, output_id, volume): ...
     def state(self, output_id): ...
+    def power(self, output_id, on): ...         # only when "power" is in its "can"
+    def sources(self, output_id): ...           # the names, when "source" is
+    def set_source(self, output_id, source): ...
     def status(self): ...             # for the control panel; {"ok": bool, ...}
 ```
 

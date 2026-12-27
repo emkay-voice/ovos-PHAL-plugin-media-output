@@ -46,5 +46,17 @@
  "speakers.err.invalid": "Non capito.",
  "speakers.err.failed": "L'altoparlante ha rifiutato.",
  "speakers.err.unavailable": "L'altoparlante non c'è in questo momento.",
- "speakers.err.no_uri": "Niente da riprodurre."
+ "speakers.err.no_uri": "Niente da riprodurre.",
+ "speakers.kind.kodi": "Kodi",
+ "speakers.kodi.heading": "Kodi",
+ "speakers.kodi.hosts": "Indirizzo",
+ "speakers.kodi.hosts.hint": "Si trova da solo sulla maggior parte delle reti. Altrimenti il suo indirizzo, per esempio 192.168.1.30:8080; più indirizzi separati da virgole. In Kodi: Impostazioni → Servizi → Controllo → Consenti controllo remoto via HTTP.",
+ "speakers.kodi.user": "Nome utente",
+ "speakers.kodi.password": "Password",
+ "speakers.kodi.found": "Kodi trovati",
+ "speakers.kodi.no_answer": "Kodi non risponde.",
+ "speakers.err.no_screen": "Lì non c'è nessuno schermo.",
+ "speakers.err.which": "C'è più di uno schermo.",
+ "speakers.err.no_source": "Non ha quell'ingresso o app.",
+ "speakers.err.cannot": "Non può farlo."
 }

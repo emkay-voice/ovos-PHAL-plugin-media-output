@@ -38,12 +38,21 @@ ovos.media.output.play   {room, uri, title}   -> output
 ovos.media.output.pause / resume / stop {room}
 ovos.media.output.volume {room, volume | change}
 ovos.media.output.state  {room}
+ovos.media.output.power  {room, on}           (a television)
+ovos.media.output.source {room, source}       ("hdmi 1", "Netflix")
 ovos.media.output.changed                     (event)
 ```
 
 A house lends it with [peers](https://github.com/emkay-voice/ovos-PHAL-plugin-peers)
 (the `ovos.media.output` offer), so a device can say "play it in the living
 room" with the house's speakers.
+
+## Screens
+
+With `"video": true`, `play` goes to a screen in the room: [Kodi](https://github.com/emkay-voice/ovos-media-output-plugin-kodi),
+a Chromecast or a television with one built in, or one Home Assistant knows and can send an address to. A television
+Home Assistant knows can also be turned on and off, and its input or app chosen.
+[ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv) uses this: "show the space channel in the living room".
 
 ## Configuration
 
@@ -52,7 +61,8 @@ room" with the house's speakers.
   "ovos-PHAL-plugin-media-output": {
     "plugins": {"snapcast": {"host": "192.168.1.20"}},
     "rooms": {"cast:6f1c…": "Stue"},
-    "prefer": ["snapcast", "cast", "dlna", "ha"],
+    "prefer": ["snapcast", "cast", "dlna", "ha", "kodi"],
+    "prefer_video": ["kodi", "cast", "ha", "dlna"],
     "rewrite": {"https://house.local/media/": "http://192.168.1.5:8395/"}
   }
 }
