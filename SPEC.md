@@ -1,6 +1,6 @@
 # The house's speakers: `ovos.media.output.*`
 
-Draft 0.2: screens, power and source. How an OVOS plays something on a speaker in a room – a
+Draft 0.3: screens, power and source (0.2), a screen's own channels and films (0.3). How an OVOS plays something on a speaker in a room – a
 Chromecast, a DLNA renderer, a Snapcast group, a Home Assistant media player
 – without playing it itself. The speaker fetches the address; OVOS only
 tells it what and where.
@@ -49,7 +49,11 @@ Every request has an answer on `<type>.response` with `"ok": true`, or
 
 | `ovos.media.output.power` | `room` or `output` or neither; `on` | `output`, `on` |
 | `ovos.media.output.source` | `room` or `output` or neither; `source`: an input's or app's name | `output`, `source` |
+| `ovos.media.output.channels` | – | `channels`: `{name, outputs (ids), number?, now?, next?}`; now and next are `{title, start, end}` (0.3) |
+| `ovos.media.output.library` | – | `items`: `{id, output, title, kind ("film" or "series"), year?}` (0.3) |
 
+- `play` also takes `channel` (a name) or `item` (a library id) instead of `uri` (0.3). Only a screen that has it can show it: with more
+  than one and no room, the answer is `which`; in a room without it, `not_there`.
 - `output` is an output's id or its name.
 - With `video` true, only outputs that show a picture count (`prefer_video`, by
   default kodi, cast, ha, dlna), also for the volume. `start` is a wish: an output that can't,
@@ -65,7 +69,7 @@ Every request has an answer on `<type>.response` with `"ok": true`, or
   what this OVOS plays anywhere.
 
 Error codes: `no_room` (no output in a room by that name), `not_found` (no
-such output), `no_screen` (nothing there shows a picture, or can be turned on), `which` (more than one), `no_source`, `cannot`, `not_playing`, `no_uri`, `invalid`, `unavailable`, `failed`.
+such output), `no_screen` (nothing there shows a picture, or can be turned on), `which` (more than one), `no_source`, `cannot`, `not_there`, `not_playing`, `no_uri`, `invalid`, `unavailable`, `failed`.
 
 ## 3. Events
 
@@ -91,6 +95,9 @@ class MyOutputs(OutputPlugin):
     def power(self, output_id, on): ...         # only when "power" is in its "can"
     def sources(self, output_id): ...           # the names, when "source" is
     def set_source(self, output_id, source): ...
+    def channels(self, output_id): ...          # its own: [{"id", "name", "number"?, "now"?, "next"?}]
+    def library(self, output_id): ...           # the user's films and series there: [{"id", "title", "kind", "year"?}]
+    def play_item(self, output_id, item, meta): ...   # one of those, by its id
     def status(self): ...             # for the control panel; {"ok": bool, ...}
 ```
 

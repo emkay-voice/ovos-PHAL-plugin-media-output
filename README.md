@@ -51,7 +51,8 @@ room" with the house's speakers.
 
 With `"video": true`, `play` goes to a screen in the room: [Kodi](https://github.com/emkay-voice/ovos-media-output-plugin-kodi),
 a Chromecast or a television with one built in, or one Home Assistant knows and can send an address to. A television
-Home Assistant knows can also be turned on and off, and its input or app chosen.
+Home Assistant knows can also be turned on and off, and its input or app chosen. A screen with channels or films of its own
+(Kodi with a tuner, or your film collection) tells which, and plays them by name.
 [ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv) uses this: "show the space channel in the living room".
 
 ## Configuration

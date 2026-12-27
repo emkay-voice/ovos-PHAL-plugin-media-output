@@ -93,6 +93,19 @@ class OutputPlugin:
     def set_source(self, output_id: str, source: str) -> None:
         raise OutputError("cannot", "source")
 
+    def channels(self, output_id: str) -> list[dict[str, Any]]:
+        """The television channels it has itself (a tuner, IPTV): ``{"id", "name"}``, and when known ``"number"``, ``"now"`` and
+        ``"next"`` (``{"title", "start", "end"}``, seconds since 1970). From what is known, like outputs()."""
+        return []
+
+    def library(self, output_id: str) -> list[dict[str, Any]]:
+        """The user's own films and series there: ``{"id", "title", "kind"}`` ("film" or "series"), and ``"year"`` when known."""
+        return []
+
+    def play_item(self, output_id: str, item: str, meta: dict[str, Any]) -> None:
+        """Play something of its own: the id of one of its channels or library items."""
+        raise OutputError("cannot", "play_item")
+
     def state(self, output_id: str) -> dict[str, Any]:
         """What the output is doing: state, volume, and title/artist when known."""
         for o in self.outputs():

@@ -108,6 +108,8 @@ class MediaOutputPlugin(PHALPlugin):
             "ovos.media.output.state": self.handle_state,
             "ovos.media.output.power": self.handle_power,
             "ovos.media.output.source": self.handle_source,
+            "ovos.media.output.channels": self.handle_channels,
+            "ovos.media.output.library": self.handle_library,
         }
         for msg_type, handler in handlers.items():
             self.bus.on(msg_type, self._safe(msg_type, handler))
@@ -326,7 +328,64 @@ class MediaOutputPlugin(PHALPlugin):
         return uri
 
     # ---- doing -----------------------------------------------------------------------
+    def _own(self, what: str) -> list[tuple[dict, dict]]:
+        """[(output, thing)]: every output's own channels or library items."""
+        found = []
+        for o in self.outputs():
+            plugin, native = self._plugin(o["id"])
+            try:
+                found += [(o, x) for x in getattr(plugin, what)(native) or [] if x.get("id") and (x.get("name") or x.get("title"))]
+            except Exception as e:
+                LOG.debug(f"{PLUGIN}: {o['id']} {what}: {e}")
+        return found
+
+    def channels(self) -> list[dict[str, Any]]:
+        """The channels of the house's screens; one that several have is there once."""
+        found: dict[str, dict[str, Any]] = {}
+        for o, c in self._own("channels"):
+            item = found.setdefault(room_words.norm(c["name"]), {"name": c["name"], "outputs": [], **{
+                k: c[k] for k in ("number", "now", "next") if c.get(k)}})
+            item["outputs"].append(o["id"])
+        return list(found.values())
+
+    def library(self) -> list[dict[str, Any]]:
+        return [{"id": f"{o['id']}|{x['id']}", "output": o["id"], **{k: x[k] for k in ("title", "year", "kind") if x.get(k)}}
+                for o, x in self._own("library")]
+
+    def _play_own(self, data: dict) -> dict[str, Any]:
+        """A channel by its name, or a library item by its id: only the screens that have it can show it."""
+        if data.get("item"):
+            oid, _, own = str(data["item"]).partition("|")
+            here = [(o, own, x.get("title")) for o, x in self._own("library") if o["id"] == oid and x["id"] == own]
+        else:
+            wanted = room_words.norm(data["channel"])
+            here = [(o, c["id"], c["name"]) for o, c in self._own("channels") if room_words.norm(c["name"]) == wanted]
+        if not here:
+            raise OutputError("not_found", str(data.get("item") or data.get("channel")))
+        if data.get("room") or data.get("output"):
+            allowed = {o["id"] for o in self._in(data)}
+            here = [x for x in here if x[0]["id"] in allowed]
+            if not here:
+                raise OutputError("not_there", str(data.get("room") or data.get("output")))
+        target = self._the_one([o for o, _, _ in here])[0]
+        _, own, title = next(x for x in here if x[0]["id"] == target["id"])
+        plugin, native = self._plugin(target["id"])
+        meta = {"title": str(data.get("title") or title), "video": True}
+        plugin.play_item(native, own, meta)
+        return self._now_playing(target, {"uri": "", "title": meta["title"]})
+
+    def _in(self, data: dict) -> list[dict[str, Any]]:
+        """Every output of the room, or the one named."""
+        if data.get("output"):
+            return self.find({"output": data["output"]})
+        room = room_words.find(str(data["room"]), self.rooms())
+        if room is None:
+            raise OutputError("no_room", str(data["room"]))
+        return [o for o in self.outputs() if room_words.norm(o["room"]) == room_words.norm(room)]
+
     def play(self, data: dict) -> dict[str, Any]:
+        if data.get("item") or data.get("channel"):
+            return self._play_own(data)
         uri = str(data.get("uri") or "").strip()
         if not uri.startswith(("http://", "https://")):
             raise OutputError("no_uri", "an http(s) address the speaker can fetch")
@@ -341,15 +400,18 @@ class MediaOutputPlugin(PHALPlugin):
         if data.get("video") is True:
             meta["video"] = True
         plugin.play(native, self.rewrite(uri), meta)
+        return self._now_playing(target, {"uri": uri, **{k: v for k, v in meta.items() if k not in ("start", "video")}})
+
+    def _now_playing(self, target: dict, what: dict) -> dict[str, Any]:
         # one thing at a time in a room: what played elsewhere in it stops
         for oid in [o for o, p in self.playing.items()
                     if p.get("room") and room_words.norm(p["room"]) == room_words.norm(target["room"])
                     and o != target["id"]]:
             self._quietly(oid, "stop")
-        self.playing[target["id"]] = {"uri": uri, "room": target["room"], **{k: v for k, v in meta.items() if k not in ("start", "video")}}
-        LOG.info(f"{PLUGIN}: playing {meta.get('title') or uri} on {target['name']}")
+        self.playing[target["id"]] = {"room": target["room"], **what}
+        LOG.info(f"{PLUGIN}: playing {what.get('title') or what['uri']} on {target['name']}")
         self._changed()
-        return {"output": {**target, "state": "playing", "title": meta.get("title", "")}}
+        return {"output": {**target, "state": "playing", "title": what.get("title", "")}}
 
     def _quietly(self, oid: str, action: str) -> None:
         try:
@@ -459,6 +521,12 @@ class MediaOutputPlugin(PHALPlugin):
 
     def handle_source(self, message):
         return self.source(dict(message.data or {}))
+
+    def handle_channels(self, message):
+        return {"channels": self.channels()}
+
+    def handle_library(self, message):
+        return {"items": self.library()}
 
     def _safe(self, msg_type, handler):
         def run(message: Message):

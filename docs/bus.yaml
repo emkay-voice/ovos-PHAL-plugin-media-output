@@ -6,6 +6,12 @@ emits:
     when: the speakers in the house, or their state, changed
     data: '{outputs}'
 listens:
+  ovos.media.output.channels:
+    does: answers with the television channels the house's screens have themselves, and what is on
+    reply: 'channels ({name, outputs, number, now, next})'
+  ovos.media.output.library:
+    does: answers with the user's own films and series on the house's screens
+    reply: 'items ({id, output, title, kind, year})'
   ovos.media.output.get:
     does: answers with the speakers in the house, by room
     reply: outputs, rooms (names), playing (ids)
@@ -29,7 +35,7 @@ listens:
     reply: outputs (ids)
   ovos.media.output.play:
     does: plays an address on a speaker or in a room
-    data: room or output, uri, and title, artist, album, image, mime, duration when known; video true for a picture, start (seconds in)
+    data: room or output, uri (or channel or item, of a screen's own), and title, artist, album, image, mime, duration when known; video true for a picture, start (seconds in)
     reply: output
   ovos.media.output.power:
     does: turns a television on or off

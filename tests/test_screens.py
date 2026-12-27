@@ -94,3 +94,46 @@ def test_a_password_is_kept_and_not_told(house, bus):
 def test_a_screen_that_cannot_be_turned_on(tvs, bus):
     tvs(kodi=[BED])
     assert bus.ask("ovos.media.output.power", {"on": True, "room": "soveværelset"})["error"]["code"] == "cannot"
+
+
+class Kodis(TVs):
+    def channels(self, oid):
+        return [{"id": "ch:1", "name": "DR1", "number": 1, "now": {"title": "TV Avisen", "start": 1, "end": 2}}] + \
+            ([{"id": "ch:2", "name": "TV 2"}] if oid == "k" else [])
+
+    def library(self, oid):
+        return [{"id": "film:7", "title": "Midt om natten", "year": 1984, "kind": "film"}] if oid == "k" else []
+
+    def play_item(self, oid, item, meta):
+        self.calls.append(("item", oid, item, meta["title"]))
+
+
+@pytest.fixture
+def kodis(bus, tmp_path):
+    from ovos_phal_plugin_media_output import MediaOutputPlugin
+    kodi = Kodis("kodi", [dict(BED), {**BED, "id": "l", "name": "Kodi 2", "room": "Stue"}], None, bus)
+    MediaOutputPlugin(bus=bus, config={"data_dir": str(tmp_path)}, plugins={"kodi": kodi, "ha": TVs("ha", [dict(SPEAKER)], None, bus)}, classes={})
+    return kodi
+
+
+def test_a_screens_own_channels_and_films(kodis, bus):
+    channels = {c["name"]: c for c in bus.ask("ovos.media.output.channels")["channels"]}
+    assert sorted(channels["DR1"]["outputs"]) == ["kodi:k", "kodi:l"] and channels["DR1"]["now"]["title"] == "TV Avisen"
+    assert channels["TV 2"]["outputs"] == ["kodi:k"]
+    assert bus.ask("ovos.media.output.library")["items"] == [
+        {"id": "kodi:k|film:7", "output": "kodi:k", "title": "Midt om natten", "year": 1984, "kind": "film"}]
+
+
+def test_they_are_played_where_they_are(kodis, bus):
+    play = lambda **d: bus.ask("ovos.media.output.play", d)  # noqa: E731
+    assert play(channel="tv 2")["output"]["id"] == "kodi:k"
+    assert play(channel="DR1", room="stuen")["output"]["id"] == "kodi:l"
+    assert play(item="kodi:k|film:7")["output"]["title"] == "Midt om natten"
+    assert kodis.calls == [("item", "k", "ch:2", "TV 2"), ("item", "l", "ch:1", "DR1"), ("item", "k", "film:7", "Midt om natten")]
+    assert bus.ask("ovos.media.output.get")["playing"] == ["kodi:k", "kodi:l"]
+
+
+@pytest.mark.parametrize("data, code", [({"channel": "DR1"}, "which"), ({"channel": "TV 2", "room": "stuen"}, "not_there"), ({"channel": "VHS"}, "not_found"),
+                                        ({"item": "kodi:k|film:8"}, "not_found"), ({"channel": "DR1", "room": "loftet"}, "no_room")])
+def test_when_they_cannot_be(kodis, bus, data, code):
+    assert bus.ask("ovos.media.output.play", data)["error"]["code"] == code
